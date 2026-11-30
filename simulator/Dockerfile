@@ -13,7 +13,7 @@
 # start on bookworm's 2.36. Pinning `1-slim`'s current digest would have frozen
 # that skew in place rather than fixed it. Keep the two stages on the same
 # Debian release whenever either is bumped.
-FROM rust:1-slim-bookworm@sha256:7c7d4eb4d05b7781187a327809466cfddf29753f6defdc3d19a0e291951b7a37 AS build
+FROM rust:1-slim-bookworm@sha256:bb875b0f8ce726053e259034848c471840e96bfe591fd52556178ae9a05e6126 AS build
 WORKDIR /src
 COPY . .
 RUN cargo build --release -p fednow-sim
