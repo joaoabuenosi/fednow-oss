@@ -59,7 +59,7 @@ jobs:
       # nightly is not enough on its own: `rust-toolchain.toml` pins `stable`
       # for the whole checkout and outranks the default toolchain this action
       # sets, so every cargo call below says `+nightly` explicitly.
-      - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # v1
+      - uses: dtolnay/rust-toolchain@d915a31d3cb64096b97269d1c7dd6373c82e7d31 # v1
         with:
           toolchain: nightly
 
