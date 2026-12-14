@@ -55,7 +55,10 @@ jobs:
 
       # cargo-fuzz needs nightly: libFuzzer is reached through `-Zsanitizer`,
       # which is not available on stable. This is the only place in this
-      # repository that is not built with the stable toolchain.
+      # repository that is not built with the stable toolchain. Installing
+      # nightly is not enough on its own: `rust-toolchain.toml` pins `stable`
+      # for the whole checkout and outranks the default toolchain this action
+      # sets, so every cargo call below says `+nightly` explicitly.
       - uses: dtolnay/rust-toolchain@df2a88e9fe4098bad09cb42c3dec7187f15861fc # v1
         with:
           toolchain: nightly
@@ -65,7 +68,7 @@ jobs:
           workspaces: fuzz
 
       - name: Install cargo-fuzz
-        run: cargo install cargo-fuzz --version 0.13.2 --locked
+        run: cargo +nightly install cargo-fuzz --version 0.13.2 --locked
 
       # The corpus is derived from the fixtures rather than committed; see the
       # comment at the top of the script for why. Without seeds libFuzzer spends
@@ -81,7 +84,7 @@ jobs:
           MAX_TOTAL_TIME: ${{ inputs.max_total_time || '300' }}
         run: |
           set -euo pipefail
-          cargo fuzz run "${{ matrix.target }}" -- \
+          cargo +nightly fuzz run "${{ matrix.target }}" -- \
             -max_total_time="$MAX_TOTAL_TIME" \
             -print_final_stats=1
 
